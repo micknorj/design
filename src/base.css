@@ -1,0 +1,89 @@
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --space: .25rem;
+  --radius: .75rem;
+  --outer-radius: 1.5rem;
+  --small: .875rem;
+  --support: .8125rem;
+  --motion: 140ms ease;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.5 var(--font); }
+:where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(h1, h2) { margin: 0; font-size: 1rem; font-weight: 650; }
+:where(h1) { font-size: 2rem; line-height: 1.15; letter-spacing: -.03em; }
+:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.button, :is(input, select, textarea).field {
+  border: 0;
+  border-radius: var(--radius);
+  padding: .75rem;
+  min-height: 2.75rem;
+  background: var(--control);
+  color: var(--text);
+  transition: background-color var(--motion), color var(--motion);
+}
+.button { cursor: pointer; font-weight: 600; }
+.button:hover:enabled { background: var(--selected); }
+.button:disabled { cursor: default; color: var(--muted); }
+.about-open, .about-close {
+  position: fixed;
+  inset: 1rem 1rem auto auto;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--about-icon, var(--secondary));
+  font: 1.5rem/1 var(--font);
+  cursor: pointer;
+  transition: color var(--motion);
+}
+:is(.about-open, .about-close):hover { color: var(--text); }
+body:has(.about[open]) { overflow: hidden; }
+body:has(.about[open]) .about-open { visibility: hidden; }
+dialog.about {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 4.5rem 1.5rem;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-size: var(--small);
+  text-align: left;
+}
+.about[open] { display: flex; }
+.about::backdrop { background: rgb(0 0 0 / 80%); }
+.about-copy { width: min(100%, 30rem); margin: auto; overflow-wrap: anywhere; }
+.about-copy p { margin: 0; }
+.about-copy > :not(:first-child) { margin-top: 1rem; }
+.about-copy a { color: inherit; text-underline-offset: .2em; }
+.about, .about::backdrop {
+  opacity: 0;
+  transition: opacity var(--motion), display var(--motion) allow-discrete, overlay var(--motion) allow-discrete;
+}
+.about[open], .about[open]::backdrop { opacity: 1; }
+@starting-style {
+  .about[open], .about[open]::backdrop { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0s; }
+  *, *::before, *::after, dialog::backdrop {
+    transition: none !important;
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
